@@ -1,6 +1,12 @@
-# Personalized Diet Generator
+# NutriWeave
+
+> **Constraint-Optimized Personalized Diet Generator**
 
 A 7-day personalized meal planning application powered by Constraint Satisfaction and Optimization. Given a user's body metrics, fitness goal, dietary rules, allergies, disliked ingredients, and preferred cuisines, it generates a balanced 21-meal weekly schedule (Breakfast, Lunch, Dinner across 7 days) complete with portion scaling, preparation instructions, and verified YouTube cooking tutorials.
+
+## Live App
+
+- **Web App:** Deployed live with Streamlit (`src/app.py`) — *add your live URL here*
 
 ---
 
