@@ -13,6 +13,7 @@ from src.models import (
     ACTIVITY_LEVELS,
     DIET_TYPES,
     GOALS,
+    SEX_OPTIONS,
     NutritionTargets,
     UserProfile,
 )
@@ -44,8 +45,8 @@ def validate_profile(profile: UserProfile) -> Tuple[bool, str]:
     """Validate user profile fields are within sensible physiological ranges."""
     if not (1 <= profile.age <= 120):
         return False, f"Age {profile.age} out of supported range [1, 120]."
-    if profile.sex not in ("male", "female"):
-        return False, f"Invalid sex '{profile.sex}'. Expected 'male' or 'female'."
+    if profile.sex not in SEX_OPTIONS:
+        return False, f"Invalid sex '{profile.sex}'. Expected one of {SEX_OPTIONS}."
     if not (35.0 <= profile.weight_kg <= 250.0):
         return False, f"Weight {profile.weight_kg} kg out of supported range [35, 250]."
     if not (130.0 <= profile.height_cm <= 220.0):
@@ -66,7 +67,16 @@ def compute_nutrition_targets(profile: UserProfile) -> NutritionTargets:
         raise ValueError(msg)
 
     # Mifflin-St Jeor equation (Mifflin et al., 1990)
-    sex_offset = 5.0 if profile.sex == "male" else -161.0
+    # Trans male/female use affirming-hormone reference offsets; non-binary uses the midpoint.
+    if profile.sex in ("male", "trans_male"):
+        sex_offset = 5.0
+        calorie_floor = 1500.0
+    elif profile.sex in ("female", "trans_female"):
+        sex_offset = -161.0
+        calorie_floor = 1200.0
+    else:  # non_binary
+        sex_offset = -78.0
+        calorie_floor = 1350.0
     bmr = 10.0 * profile.weight_kg + 6.25 * profile.height_cm - 5.0 * profile.age + sex_offset
 
     # TDEE via FAO/WHO/UNU (2004) PAL categories
@@ -74,7 +84,6 @@ def compute_nutrition_targets(profile: UserProfile) -> NutritionTargets:
 
     # Goal adjustment with safety floors (USDA & HHS, 2020)
     raw_target = tdee * GOAL_ADJUSTMENTS[profile.goal]
-    calorie_floor = 1500.0 if profile.sex == "male" else 1200.0
     calorie_target = max(calorie_floor, round(raw_target, 1))
 
     # Macronutrient targets inside IOM (2005) AMDR

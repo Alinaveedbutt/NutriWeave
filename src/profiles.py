@@ -5,7 +5,7 @@ import random
 from pathlib import Path
 from typing import List
 
-from src.models import ACTIVITY_LEVELS, ALLERGENS, DIET_TYPES, GOALS, UserProfile
+from src.models import ACTIVITY_LEVELS, ALLERGENS, DIET_TYPES, GOALS, SEX_OPTIONS, UserProfile
 
 PROFILES_DIR = Path(__file__).resolve().parent.parent / "data" / "profiles"
 
@@ -25,10 +25,17 @@ def generate_profiles(
     PROFILES_DIR.mkdir(parents=True, exist_ok=True)
 
     def make_regular(idx: int, prefix: str) -> UserProfile:
-        sex = rng.choice(["male", "female"])
+        sex = rng.choices(SEX_OPTIONS, weights=[0.40, 0.40, 0.07, 0.07, 0.06], k=1)[0]
         age = rng.randint(19, 65)
-        height = rng.uniform(162, 190) if sex == "male" else rng.uniform(150, 178)
-        weight = rng.uniform(58, 105) if sex == "male" else rng.uniform(48, 88)
+        if sex in ("male", "trans_male"):
+            height = rng.uniform(162, 190)
+            weight = rng.uniform(58, 105)
+        elif sex in ("female", "trans_female"):
+            height = rng.uniform(150, 178)
+            weight = rng.uniform(48, 88)
+        else:
+            height = rng.uniform(155, 184)
+            weight = rng.uniform(52, 95)
         activity = rng.choice(ACTIVITY_LEVELS)
         goal = rng.choice(GOALS)
         diet = rng.choices(
@@ -80,7 +87,7 @@ def generate_profiles(
             ("halal", ["fish", "shellfish", "nuts"]),
         ]
         diet, allergies = combos[idx % len(combos)]
-        sex = rng.choice(["male", "female"])
+        sex = rng.choice(SEX_OPTIONS)
         return UserProfile(
             profile_id=f"STRESS_{idx:03d}",
             age=rng.randint(20, 55),

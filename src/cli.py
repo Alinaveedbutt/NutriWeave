@@ -4,7 +4,7 @@ import argparse
 from typing import List
 
 from src.data_pipeline import load_recipes
-from src.models import DAYS_PER_WEEK, MealPlan, UserProfile
+from src.models import DAYS_PER_WEEK, SEX_OPTIONS, MealPlan, UserProfile
 from src.nutrition import compute_nutrition_targets
 from src.solvers import (
     BacktrackingCSPSolver,
@@ -125,7 +125,7 @@ def main():
     parser.add_argument("--preset", choices=list(PRESETS.keys()), default="halal_cut", help="Preset user profile")
     parser.add_argument("--solver", choices=["random", "greedy", "csp", "cpsat"], default="cpsat", help="AI solver to run")
     parser.add_argument("--age", type=int)
-    parser.add_argument("--sex", choices=["male", "female"])
+    parser.add_argument("--sex", choices=list(SEX_OPTIONS))
     parser.add_argument("--weight", type=float)
     parser.add_argument("--height", type=float)
     parser.add_argument("--activity", choices=["sedentary", "light", "moderate", "active", "very_active"])

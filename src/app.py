@@ -18,7 +18,7 @@ import streamlit as st
 
 from src.constraints import DEFAULT_WEIGHTS
 from src.data_pipeline import load_recipes
-from src.models import ACTIVITY_LEVELS, ALLERGENS, DAYS_PER_WEEK, DIET_TYPES, GOALS, UserProfile
+from src.models import ACTIVITY_LEVELS, ALLERGENS, DAYS_PER_WEEK, DIET_TYPES, GOALS, SEX_OPTIONS, UserProfile
 from src.nutrition import compute_nutrition_targets
 from src.solvers import (
     BacktrackingCSPSolver,
@@ -1041,7 +1041,19 @@ has_plan = st.session_state.get("last_plan") is not None
 with st.expander("Profile, Dietary Constraints & Solver", expanded=not has_plan):
     r1 = st.columns(6)
     age = r1[0].number_input("Age", min_value=1, max_value=120, value=22, step=1)
-    sex = r1[1].selectbox("Sex", ["male", "female"])
+    SEX_LABELS = {
+        "male": "Male",
+        "female": "Female",
+        "trans_male": "Transgender Male",
+        "trans_female": "Transgender Female",
+        "non_binary": "Non-Binary",
+    }
+    sex = r1[1].selectbox(
+        "Sex / Gender",
+        SEX_OPTIONS,
+        format_func=lambda s: SEX_LABELS.get(s, s),
+        help="Transgender Male/Female use affirming-hormone BMR equations; Non-Binary uses the midpoint.",
+    )
     weight_kg = r1[2].number_input("Weight (kg)", 35.0, 250.0, 75.0, step=1.0)
     height_cm = r1[3].number_input("Height (cm)", 130.0, 220.0, 175.0, step=1.0)
     activity = r1[4].selectbox("Activity Level", ACTIVITY_LEVELS, index=2)
@@ -1131,7 +1143,7 @@ with tab_planner:
             st.session_state["last_used_fallback"] = used_fallback
             st.session_state["last_targets"] = targets
             st.session_state["last_profile_str"] = (
-                f"{age}y {sex.title()} · {weight_kg:.0f}kg · {height_cm:.0f}cm · "
+                f"{age}y {SEX_LABELS.get(sex, sex)} · {weight_kg:.0f}kg · {height_cm:.0f}cm · "
                 f"{activity} · {goal} · {diet}"
             )
             st.session_state["last_sig"] = profile_sig

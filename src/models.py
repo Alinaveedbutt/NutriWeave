@@ -8,6 +8,7 @@ ALLERGENS = ("nuts", "dairy", "gluten", "egg", "fish", "shellfish", "soy")
 DIET_TYPES = ("omnivore", "vegetarian", "vegan", "gluten_free", "halal")
 ACTIVITY_LEVELS = ("sedentary", "light", "moderate", "active", "very_active")
 GOALS = ("lose", "maintain", "gain")
+SEX_OPTIONS = ("male", "female", "trans_male", "trans_female", "non_binary")
 PORTION_MULTIPLIERS = (0.5, 1.0, 1.5)
 DAYS_PER_WEEK = 7
 MEALS_PER_DAY = ("breakfast", "lunch", "dinner")
@@ -18,7 +19,7 @@ class UserProfile:
     """Represents an individual user's demographics, goals, and constraints."""
     profile_id: str
     age: int
-    sex: str  # "male" or "female"
+    sex: str  # male, female, trans_male, trans_female, non_binary
     weight_kg: float
     height_cm: float
     activity_level: str  # sedentary, light, moderate, active, very_active
