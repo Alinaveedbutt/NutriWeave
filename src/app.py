@@ -28,7 +28,7 @@ from src.solvers import (
 )
 
 st.set_page_config(
-    page_title="Personalized Diet Generator",
+    page_title="NutriWeave",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -1023,7 +1023,7 @@ st.markdown(
     <div class="masthead">
       <div>
         <div class="mast-kicker">Constraint-Optimized Nutrition Engine</div>
-        <h1 class="mast-title">Personalized Diet Generator</h1>
+        <h1 class="mast-title">NutriWeave</h1>
       </div>
       <div class="mast-meta">
         <span class="meta-tag">{len(recipes)} Recipes</span>
