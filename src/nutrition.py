@@ -67,14 +67,14 @@ def compute_nutrition_targets(profile: UserProfile) -> NutritionTargets:
         raise ValueError(msg)
 
     # Mifflin-St Jeor equation (Mifflin et al., 1990)
-    # Trans male/female use affirming-hormone reference offsets; non-binary uses the midpoint.
-    if profile.sex in ("male", "trans_male"):
+    # Trans uses the midpoint between male (+5) and female (-161) offsets.
+    if profile.sex == "male":
         sex_offset = 5.0
         calorie_floor = 1500.0
-    elif profile.sex in ("female", "trans_female"):
+    elif profile.sex == "female":
         sex_offset = -161.0
         calorie_floor = 1200.0
-    else:  # non_binary
+    else:  # trans
         sex_offset = -78.0
         calorie_floor = 1350.0
     bmr = 10.0 * profile.weight_kg + 6.25 * profile.height_cm - 5.0 * profile.age + sex_offset

@@ -25,12 +25,12 @@ def generate_profiles(
     PROFILES_DIR.mkdir(parents=True, exist_ok=True)
 
     def make_regular(idx: int, prefix: str) -> UserProfile:
-        sex = rng.choices(SEX_OPTIONS, weights=[0.40, 0.40, 0.07, 0.07, 0.06], k=1)[0]
+        sex = rng.choices(SEX_OPTIONS, weights=[0.45, 0.45, 0.10], k=1)[0]
         age = rng.randint(19, 65)
-        if sex in ("male", "trans_male"):
+        if sex == "male":
             height = rng.uniform(162, 190)
             weight = rng.uniform(58, 105)
-        elif sex in ("female", "trans_female"):
+        elif sex == "female":
             height = rng.uniform(150, 178)
             weight = rng.uniform(48, 88)
         else:

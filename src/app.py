@@ -1044,15 +1044,13 @@ with st.expander("Profile, Dietary Constraints & Solver", expanded=not has_plan)
     SEX_LABELS = {
         "male": "Male",
         "female": "Female",
-        "trans_male": "Transgender Male",
-        "trans_female": "Transgender Female",
-        "non_binary": "Non-Binary",
+        "trans": "Trans",
     }
     sex = r1[1].selectbox(
-        "Sex / Gender",
+        "Gender",
         SEX_OPTIONS,
         format_func=lambda s: SEX_LABELS.get(s, s),
-        help="Transgender Male/Female use affirming-hormone BMR equations; Non-Binary uses the midpoint.",
+        help="Male and Female use standard Mifflin-St Jeor BMR equations; Trans uses the midpoint reference.",
     )
     weight_kg = r1[2].number_input("Weight (kg)", 35.0, 250.0, 75.0, step=1.0)
     height_cm = r1[3].number_input("Height (cm)", 130.0, 220.0, 175.0, step=1.0)
